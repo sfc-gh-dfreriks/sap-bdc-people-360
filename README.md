@@ -15,16 +15,17 @@ sap-bdc-people-360/
 ├── app/     Native App package (manifest, setup.sql, service_spec, snowflake.yml)
 ├── service/app/  React (Vite) client + Express server + Dockerfile
 ├── scripts/ build_and_push · migrate_data · deploy_native_app · create_org_listing
+├── presales_kit/Presales kit: decks, Word guides, walkthrough video (see Presales kit)
 └── docs/    ARCHITECTURE.md · INSTALL.md · DEMO_GUIDE.md · demo deck (.pptx)
 ```
 
 ## Architecture at a glance
 `SAP BDC Core Workforce (L0)` → `SAP_BDC_L1.WORKFORCE (L1)` →
 `ANALYTICS.* (L2)` → `SAP_PEOPLE_360_ANALYTICS semantic view` →
-`SAP_PEOPLE_ANALYST` (Snowflake Intelligence) + Native App "Ask Cortex". Detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+`SAP_PEOPLE_ANALYST` (Snowflake CoWork) + Native App "Ask Cortex". Detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Quick start
-- **Data platform + agent:** run `sql/02`→`sql/05`, then chat with `SAP_PEOPLE_ANALYST` in Snowflake Intelligence.
+- **Data platform + agent:** run `sql/02`→`sql/05`, then chat with `SAP_PEOPLE_ANALYST` in Snowflake CoWork.
 - **Native App:** `build_and_push.sh` → `migrate_data.py` → `deploy_native_app.py` → `create_org_listing.py`. Runbook: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## The app
@@ -37,7 +38,7 @@ Agent** page (Cortex Analyst over the bundled `SAP_PEOPLE_360_ANALYTICS` view) a
 about <page>** button with two suggested questions. The server gathers live facts
 for that page from the app's own tables and asks Snowflake Cortex (`AI_COMPLETE`, default `claude-sonnet-4-5`, override with `CORTEX_MODEL`) for a markdown analysis
 (background job, polled every 2 s via `POST/GET /api/ask-cortex`). The former in-app Ask the Agent page was removed;
-ask `SAP_PEOPLE_ANALYST` in Snowflake Intelligence. The presales kit (DOCX/PPTX/video) predates Ask Cortex and is out of date.
+ask `SAP_PEOPLE_ANALYST` in Snowflake CoWork. The presales kit (DOCX/PPTX/video) predates Ask Cortex and is out of date.
 
 ### HR onboarding scenario
 A hire made from SuccessFactors data meets a supply-chain disruption, and the app fixes it:
@@ -68,6 +69,22 @@ Region-scoped organization listing (`ORGDATACLOUD$INTERNAL$PEOPLE_360_ORG`), 3 r
 
 ## Presales kit
 
+The kit is published in [`presales_kit/`](presales_kit/) (10 files; all data is synthetic). The builders write to
+`~/Documents/SAP/Presales_Kits/People_360_Presales_Kit/`; copy the result into `presales_kit/` and commit after a rebuild.
+
+| File | What it is |
+|---|---|
+| [`00_Presales_Overview.pptx`](presales_kit/00_Presales_Overview.pptx) | Overview deck for the customer conversation |
+| [`00_START_HERE.docx`](presales_kit/00_START_HERE.docx) | What is in the kit and the order to use it |
+| [`01_Management_Summary.docx`](presales_kit/01_Management_Summary.docx) | One-page business summary |
+| [`02_Demo_Scripts_by_Persona.docx`](presales_kit/02_Demo_Scripts_by_Persona.docx) | Click-by-click demo scripts for each persona |
+| [`03_SE_Quick_Start.docx`](presales_kit/03_SE_Quick_Start.docx) | Get the demo running fast |
+| [`05_Architecture_and_Install.docx`](presales_kit/05_Architecture_and_Install.docx) | Architecture and installation detail |
+| [`06_Setup_and_Access.docx`](presales_kit/06_Setup_and_Access.docx) | Accounts, the Native App listing and access |
+| [`SAP_People_360_Demo.pptx`](presales_kit/SAP_People_360_Demo.pptx) | Demo deck |
+| [`SAP_People_360_Project_Guide.docx`](presales_kit/SAP_People_360_Project_Guide.docx) | Project guide: build history and decisions |
+| [`SAP_People_360_Walkthrough.mp4`](presales_kit/SAP_People_360_Walkthrough.mp4) | Narrated walkthrough video |
+
 SE-facing deliverables for the SAP Partnership Compass page on Seismic. Same
 pattern as the Finance 360 and Sales 360 repos. Seismic has no API, so the
 builders write a local folder and the upload is manual.
@@ -82,7 +99,7 @@ python3 tools/build_presales_deck.py                               # deck
 python3 ../sap-bdc-finance-360/tools/video/build.py --domain people # walkthrough
 ```
 
-Everything writes to `~/Documents/SAP/People_360_Presales_Kit/`. The screenshot and
+Everything writes to `~/Documents/SAP/Presales_Kits/People_360_Presales_Kit/`. The screenshot and
 video steps need the app running (`cd ../people_360_react && npm run dev`, client on
 5180, server on 3006) with a `server/.env` pointing at a key-pair connection.
 
@@ -155,6 +172,29 @@ is treated as part of the demo rather than an afterthought.
   so EU/APAC searches may return fewer priced offers than the local app.
 - People 360 publishes the Native App listing only. There is no data-share listing,
   so there is no mount-the-tables route from the Marketplace.
+
+## Usage attribution
+
+Every Snowflake session the Native App opens is tagged, so its use can be tracked in the account's own query history.
+The server (`service/app/server/src/services/snowflake.ts`) runs `ALTER SESSION SET QUERY_TAG` on connect with:
+
+```json
+{"wm":"sf_solutions","uc":"sap_people_360","v":"V1","dep":"native_listing","cmp":"app_server"}
+```
+
+`uc` names the app, `dep` the deployment (`native_listing` inside the Native App) and `cmp` the component. The agent `SAP_PEOPLE_ANALYST` and the `SAP_PEOPLE_360` database also
+carry the object tag `MFG_ADMIN.USAGE.WC_USE_CASE`, which covers work without a session tag (dynamic-table refreshes,
+agent calls from Snowflake CoWork). To see usage:
+
+```sql
+SELECT DATE_TRUNC(day, START_TIME)::DATE AS day, COUNT(*) AS queries, COUNT(DISTINCT USER_NAME) AS users
+FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+WHERE TRY_PARSE_JSON(QUERY_TAG):uc::STRING = 'sap_people_360'
+  AND START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY 1 ORDER BY 1;
+```
+
+The tag is attribution, not enforcement, and `ACCOUNT_USAGE` lags by up to about 45 minutes.
 
 ## Security notes
 - No credentials committed. Scripts read key-pair connections from
