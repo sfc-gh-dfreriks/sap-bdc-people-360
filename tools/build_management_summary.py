@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build 01_Management_Summary.docx for SAP People 360.
+"""Build 01_Management_Summary.docx for SAP People.
 
 The customer-facing leave-behind. Unlike the SE documents it assumes no Snowflake
 knowledge, and it is explicit about what is real versus synthetic — which matters
@@ -62,7 +62,7 @@ def main() -> int:
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "Workforce analytics on SAP Business Data Cloud and Snowflake",
         f"Management summary  ·  {DATE}",
     )

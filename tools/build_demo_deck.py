@@ -155,7 +155,7 @@ def grid(slide, rows, y0=TOP, rh=0.50, widths=(4.55, 4.15), size=10.5):
 
 def s01_title(prs, f):
     s = prs.slides.add_slide(prs.slide_layouts[13])
-    set_ph(s, 3, "SAP BDC PEOPLE 360")
+    set_ph(s, 3, "SAP BDC PEOPLE")
     set_ph(s, 0, "Workforce Analytics on SAP BDC Data using BDC Connect Zero Copy")
     set_ph(s, 2, f"Demo deck · {CONTACT}")
     return s
@@ -225,7 +225,7 @@ def s04_solution(prs, f):
 def s05_numbers(prs, f):
     k = f["kpis"]
     sv = next(iter(f["semantic_view_detail"].values()))
-    s = content(prs, "People 360 by the numbers", "Read from the platform, not from a previous deck")
+    s = content(prs, "People by the numbers", "Read from the platform, not from a previous deck")
     w = (FULLW - 0.3) / 4
     for i, (v, lab, det, ac) in enumerate([
         (f"{f['employees']:,}", "employee records", f"{k['active_headcount']:,} active", SF_BLUE),
@@ -406,7 +406,7 @@ def s14_dataflow(prs, f):
         ("L1", "SAP BDC L1 · Workforce view", "A passthrough view — no ingestion step exists to break", SF_BLUE),
         ("L2", f"Analytics — {len(f['analytics_objects'])} tables, {f['analytics_rows']:,} rows",
          "Workforce, performance, learning, recruiting", SF_BLUE),
-        ("SEM", "SAP People 360 Analytics semantic view",
+        ("SEM", "SAP People Analytics semantic view",
          f"{sv['tables']} table · {sv['dimensions']} dimensions · {sv['facts']} facts", VIOLET),
         ("AI", "SAP People Analyst agent", "Cortex Agent, and Cortex Analyst inside the app", VIOLET),
         ("APP", f"Native App — {f['app_page_count']} pages", "React and Express on SPCS, data bundled", DK2),
@@ -457,7 +457,7 @@ def s16_deployment(prs, f):
     card(s, LEFT, TOP + 1.80, FULLW, 1.20, "published in three regions", [
         (f"{regions}. Each is an independent governed install of the same definition — "
          f"there is no cross-region querying, and for workforce data that separation is "
-         f"a feature. Note that People 360 ships the app listing only; there is no "
+         f"a feature. Note that People ships the app listing only; there is no "
          f"data-share listing today.", 11, False, DK1, 0)], accent=SF_BLUE)
     note(s, f"{f['app_listing']} · public build at {f['public_url']}")
     return s

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Build the People 360 container image and push it to a Snowflake image
+# Build the People container image and push it to a Snowflake image
 # registry. Run once per region (US / EMEA / APAC).
 #
 # Usage:

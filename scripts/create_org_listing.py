@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Create a region-scoped ORGANIZATION LISTING for the People 360 Native App.
+Create a region-scoped ORGANIZATION LISTING for the People Native App.
 
 Organization listings (organization_profile INTERNAL) publish the app to all
 internal accounts in your org. Scoping access_regions to a SINGLE region avoids
@@ -23,7 +23,7 @@ from cryptography.hazmat.backends import default_backend
 PKG = "PEOPLE_360_PKG"
 LISTING = "PEOPLE_360_ORG"
 CONTACT = os.environ.get("LISTING_CONTACT", "you@example.com")
-DESC = ("Self-contained SAP People 360 dashboard (React + Express on Snowpark "
+DESC = ("Self-contained SAP People dashboard (React + Express on Snowpark "
         "Container Services) with bundled SAP SuccessFactors workforce data, an 'Ask Cortex' page "
         "and per-page 'Ask Cortex' buttons that summarise each page's live figures with Cortex "
         "AI_COMPLETE, an Executive Dashboard landing page, the bundled SAP_PEOPLE_360_ANALYTICS "
@@ -49,7 +49,7 @@ def connect(conn_name, **kw):
 
 
 def create(target, region, wh):
-    manifest = f'''title: "SAP People 360"
+    manifest = f'''title: "SAP People"
 description: "{DESC}"
 organization_profile: "INTERNAL"
 organization_targets:

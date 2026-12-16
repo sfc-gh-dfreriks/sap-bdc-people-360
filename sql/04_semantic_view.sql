@@ -39,4 +39,4 @@ create or replace semantic view SAP_PEOPLE_360.SEMANTIC.SAP_PEOPLE_360_ANALYTICS
 		WORKFORCE.HIRE_YEAR as HIRE_YEAR comment='Year of hire.',
 		WORKFORCE.CURRENCY as CURRENCY comment='Salary currency.'
 	)
-	comment='SAP People 360 workforce analytics: headcount, attrition, diversity, compensation, tenure.';
+	comment='SAP People workforce analytics: headcount, attrition, diversity, compensation, tenure.';

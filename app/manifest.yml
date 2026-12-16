@@ -2,8 +2,8 @@ manifest_version: 2
 
 version:
   name: v2
-  label: "People 360 v2 (self-contained, HR onboarding scenario)"
-  comment: "SAP People 360 dashboard (React + Express on SPCS) with bundled data and the SAP_PEOPLE_360_ANALYTICS Cortex Analyst semantic view."
+  label: "People v2 (self-contained, HR onboarding scenario)"
+  comment: "SAP People dashboard (React + Express on SPCS) with bundled data and the SAP_PEOPLE_360_ANALYTICS Cortex Analyst semantic view."
 
 configuration:
   log_level: INFO

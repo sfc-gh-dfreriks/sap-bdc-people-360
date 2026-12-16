@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Extract every figure the People 360 deliverables quote, with its provenance.
+"""Extract every figure the People deliverables quote, with its provenance.
 
 Nothing in the kit, deck or docs is transcribed by hand. Each figure is pulled
 live from the account here and stamped with the query that produced it, so a
 document cannot drift from what the platform actually contains — and a reader can
 re-run the stated source to check any number.
 
-Mirrors tools/finance_facts.py in the sap-bdc-finance-360 repo. Three People 360
+Mirrors tools/finance_facts.py in the sap-bdc-finance-360 repo. Three People
 specifics that the Finance version does not have to deal with:
 
   1. Only ONE of the four DT_* objects in ANALYTICS is a dynamic table
@@ -53,7 +53,7 @@ APP_DEV_URL = "http://localhost:3006"
 LOCAL_API = APP_DEV_URL
 REPLAY = APP / "client" / "public" / "data" / "onboarding_replay.json"   # recorded run (scripts/record-onboarding.mjs)
 
-# The regions People 360 is published into. Verified with SHOW LISTINGS per region.
+# The regions People is published into. Verified with SHOW LISTINGS per region.
 REGION_CONNS = ["dfreriksdemo", "dfreriks_eu_demo", "dfreriks_apac_demo"]
 
 
@@ -185,7 +185,7 @@ def collect(cur) -> Facts:
     agents = [dict(zip(cols, r)) for r in cur.fetchall()]
     f.put("agents", [f"{DB}.{a['schema_name']}.{a['name']}" for a in agents],
           "SHOW AGENTS")
-    # Note the schema: AGENTS, not ANALYTICS as in Supply Chain 360.
+    # Note the schema: AGENTS, not ANALYTICS as in Supply Chain.
     f.put("agent_schema", sorted({a["schema_name"] for a in agents}), "SHOW AGENTS")
 
     # ---- data windows, per table -------------------------------------------
@@ -301,8 +301,8 @@ def collect(cur) -> Facts:
           sorted(k for k in sources if k.startswith("SAP_BDC_DEMO_")),
           f"{API_ROUTES.name} FROM clauses on SAP_BDC_DEMO_*")
 
-    # What Cortex Analyst is pointed at. People 360 uses a semantic VIEW, not a
-    # stage model file as Finance 360 does — do not copy the Finance wording.
+    # What Cortex Analyst is pointed at. People uses a semantic VIEW, not a
+    # stage model file as Finance does — do not copy the Finance wording.
     analyst_target = None
     if ANALYST_SVC.exists():
         m = re.search(r"semantic_view:\s*[\"']([^\"']+)[\"']", ANALYST_SVC.read_text())
@@ -421,7 +421,7 @@ def collect(cur) -> Facts:
 
 
 def collect_regions(f: Facts):
-    """Which regions actually carry the People 360 listing, checked per account."""
+    """Which regions actually carry the People listing, checked per account."""
     found = []
     for name in REGION_CONNS:
         try:

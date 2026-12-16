@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build 02_Demo_Scripts_by_Persona.docx for SAP People 360.
+"""Build 02_Demo_Scripts_by_Persona.docx for SAP People.
 
 Seven standalone scripts. They are not variants of one walkthrough: each opens on a
 different page, lands a different number, and expects different pushback. Pick the
@@ -82,7 +82,7 @@ def main() -> int:
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "Demo scripts by persona",
         f"{DATE}   ·   Seven scripts, one per audience",
     )

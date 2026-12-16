@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HR onboarding scenario content, shared by every People 360 kit builder.
+"""HR onboarding scenario content, shared by every People kit builder.
 
 One place for the scenario's wording so the START_HERE, quick start, persona
 scripts, management summary, project guide and decks cannot drift apart. Every

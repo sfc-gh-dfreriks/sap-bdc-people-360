@@ -1,4 +1,4 @@
-# SAP BDC People 360
+# SAP BDC People
 
 A reference implementation showing how to turn **SAP Business Data Cloud (BDC)
 Standard Data Products** into a live, AI-powered **workforce analytics** app on
@@ -86,7 +86,7 @@ The kit is published in [`presales_kit/`](presales_kit/) (10 files; all data is 
 | [`SAP_People_360_Walkthrough.mp4`](presales_kit/SAP_People_360_Walkthrough.mp4) | Narrated walkthrough video |
 
 SE-facing deliverables for the SAP Partnership Compass page on Seismic. Same
-pattern as the Finance 360 and Sales 360 repos. Seismic has no API, so the
+pattern as the Finance and Sales repos. Seismic has no API, so the
 builders write a local folder and the upload is manual.
 
 ```bash
@@ -107,7 +107,7 @@ video steps need the app running (`cd ../people_360_react && npm run dev`, clien
 
 `SAP_People_360_Walkthrough.mp4` — 5m39s, seventeen beats (six of them the live
 onboarding scenario), built by the shared video
-pipeline owned by the Finance 360 repo. Timing is audio-led: narration is
+pipeline owned by the Finance repo. Timing is audio-led: narration is
 synthesised first and the browser then holds each page for exactly as long as its
 line takes to speak, because stretching audio to fit fixed visuals drifts within a
 minute. The script lives in that repo as `tools/video/segments_people.py`.
@@ -170,7 +170,7 @@ is treated as part of the demo rather than an afterthought.
 - The Native App's onboarding search reaches only the hosts in its network rule
   (search endpoint plus a fixed retailer/OEM list); result pages elsewhere are skipped,
   so EU/APAC searches may return fewer priced offers than the local app.
-- People 360 publishes the Native App listing only. There is no data-share listing,
+- People publishes the Native App listing only. There is no data-share listing,
   so there is no mount-the-tables route from the Marketplace.
 
 ## Usage attribution

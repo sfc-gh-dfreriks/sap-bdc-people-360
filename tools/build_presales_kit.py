@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the SAP People 360 presales kit documents.
+"""Build the SAP People presales kit documents.
 
-Mirrors the Finance 360 and Sales 360 builders so the five kits read as a set:
+Mirrors the Finance and Sales builders so the five kits read as a set:
 
     00_START_HERE.docx              what is in the kit and which file to open
     03_SE_Quick_Start.docx          positioning, demo path, objections
@@ -127,14 +127,14 @@ def build_start_here(F):
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "Presales kit — start here",
         f"SAP Partnership Compass  ·  {DATE}  ·  Owner: Dave Freriks",
     )
 
     body(
         doc,
-        "People 360 shows SAP SuccessFactors workforce data working as analytics on "
+        "People shows SAP SuccessFactors workforce data working as analytics on "
         "Snowflake, reached through SAP Business Data Cloud with zero copy. Headcount, "
         "attrition, compensation, diversity, performance, learning and recruiting in "
         "one governed model, with a Cortex Agent over the workforce layer. It installs "
@@ -222,9 +222,9 @@ def build_start_here(F):
     body(
         doc,
         "Four sibling kits follow the same pattern on the same Compass page: Supply "
-        "Chain 360, Supply Chain Ontology, Finance 360 and Sales 360. Same "
+        "Chain, Supply Chain Ontology, Finance and Sales. Same "
         "architecture, same BDC zero-copy story, different domain. If a customer is "
-        "running SuccessFactors alongside S/4HANA, People 360 plus one other kit "
+        "running SuccessFactors alongside S/4HANA, People plus one other kit "
         "makes the cross-domain point better than either alone.",
     )
 
@@ -244,7 +244,7 @@ def build_quick_start(F):
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "SE quick start",
         f"Ten-minute demo path, the agent's scope, and objection handling  ·  {DATE}",
     )
@@ -407,7 +407,7 @@ def build_architecture(F):
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "Architecture and install",
         f"The medallion stack, every object, and the build order  ·  {DATE}",
     )
@@ -431,7 +431,7 @@ def build_architecture(F):
              f"object here directly for the lineage page: {l0}."],
             ["L1 Silver", f"{len(F['l1_objects'])} view in SAP_BDC_L1",
              "SAP_BDC_L1.WORKFORCE — a typed, renamed projection over the share. "
-             "Unlike Supply Chain 360, People 360 does keep an explicit L1."],
+             "Unlike Supply Chain, People does keep an explicit L1."],
             ["L2 Gold", f"{len(F['analytics_objects'])} tables in ANALYTICS, {F['analytics_rows']:,} rows",
              "DT_WORKFORCE_360 plus DT_PERFORMANCE, DT_LEARNING and DT_RECRUITING."],
             ["Semantic", sv_fqn.split(".", 1)[1],
@@ -525,11 +525,11 @@ def build_architecture(F):
     sv_ext = F["semantic_views"][0].get("extension") if F["semantic_views"] else None
     body(
         doc,
-        f"The semantic view reports extension {sv_ext!r}. On the Supply Chain 360 and "
+        f"The semantic view reports extension {sv_ext!r}. On the Supply Chain and "
         f"Ontology views this field carries CA and/or AI, which is what lets a "
         f"marketplace listing attach the view and agent as AI products. Cortex Analyst "
         f"works here regardless because the app passes the view explicitly, but if you "
-        f"intend to attach AI products to a People 360 data-share listing, verify that "
+        f"intend to attach AI products to a People data-share listing, verify that "
         f"first rather than assuming parity with the other domains.",
     )
 
@@ -559,7 +559,7 @@ def build_setup(F):
     setup_page(doc)
     title_block(
         doc,
-        "SAP People 360",
+        "SAP People",
         "Setup and access",
         f"The listing, the three regions, and the public build  ·  {DATE}",
     )
@@ -583,7 +583,7 @@ def build_setup(F):
     )
     body(
         doc,
-        "Note that People 360 ships the Native App listing only. Unlike Supply Chain "
+        "Note that People ships the Native App listing only. Unlike Supply Chain "
         "360, there is no separate data-share listing today, so there is no "
         "mount-the-tables-in-your-own-account route from the Marketplace.",
     )
@@ -638,7 +638,7 @@ def build_setup(F):
         doc,
         "Agent location",
         f"The agent lives in the AGENTS schema — {F['agents'][0] if F['agents'] else '—'}. "
-        f"That differs from Supply Chain 360, where the agent sits in ANALYTICS. If you "
+        f"That differs from Supply Chain, where the agent sits in ANALYTICS. If you "
         f"are adapting a script between domains, check the schema.",
     )
 
@@ -658,9 +658,9 @@ def build_setup(F):
         doc,
         ["Asset", "Where"],
         [
-            ["Finance 360 kit", "Same pattern, finance domain — Compass"],
-            ["Sales 360 kit", "Same pattern, sales domain — Compass"],
-            ["Supply Chain 360 kit", "Same pattern, supply chain — Compass"],
+            ["Finance kit", "Same pattern, finance domain — Compass"],
+            ["Sales kit", "Same pattern, sales domain — Compass"],
+            ["Supply Chain kit", "Same pattern, supply chain — Compass"],
             ["Supply Chain Ontology kit", "Disruption modelling companion — Compass"],
             ["This kit", "SAP Partnership Compass, Seismic"],
         ],

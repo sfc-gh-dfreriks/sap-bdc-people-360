@@ -1,6 +1,6 @@
-# Architecture — SAP BDC People 360
+# Architecture — SAP BDC People
 
-People 360 is built on a **medallion architecture** inside Snowflake, reading SAP
+People is built on a **medallion architecture** inside Snowflake, reading SAP
 data via **SAP Business Data Cloud (BDC) zero-copy shares**. No ETL, no copy,
 full SAP business context preserved.
 

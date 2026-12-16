@@ -1,6 +1,6 @@
-# SAP People 360
+# SAP People
 
-A self-contained Snowflake Native App that runs the **SAP BDC People 360**
+A self-contained Snowflake Native App that runs the **SAP BDC People**
 workforce dashboard (React + Express) on Snowpark Container Services.
 
 ## What's inside

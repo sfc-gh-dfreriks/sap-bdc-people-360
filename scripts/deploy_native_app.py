@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy the People 360 Native App into one account (run once per region).
+Deploy the People Native App into one account (run once per region).
 
 Assumes:
   * The container image has been pushed (see build_and_push.sh)

@@ -1,5 +1,5 @@
 -- =====================================================================
--- SAP People 360 Native App — SELF-CONTAINED setup script
+-- SAP People Native App — SELF-CONTAINED setup script
 -- Data is bundled in the package (SHARED_DATA). No consumer references.
 -- Powers the SAP_PEOPLE_360_ANALYTICS Cortex Analyst semantic view (the
 -- same model behind the account-level SAP_PEOPLE_ANALYST agent).
@@ -92,7 +92,7 @@ create or replace semantic view app_data.SAP_PEOPLE_360_ANALYTICS
     WORKFORCE.HIRE_YEAR as HIRE_YEAR comment='Year of hire.',
     WORKFORCE.CURRENCY as CURRENCY comment='Salary currency.'
   )
-  comment='SAP People 360 workforce analytics: headcount, attrition, diversity, compensation, tenure (bundled with the Native App).';
+  comment='SAP People workforce analytics: headcount, attrition, diversity, compensation, tenure (bundled with the Native App).';
 GRANT SELECT ON SEMANTIC VIEW app_data.SAP_PEOPLE_360_ANALYTICS TO APPLICATION ROLE app_public;
 
 -- Record the semantic view FQN for the container's Analyst page.

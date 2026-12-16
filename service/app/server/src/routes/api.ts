@@ -240,7 +240,7 @@ router.get("/api/lineage", async (_req, res) => {
     const p = (sapSystem: string, dataProduct: string, l0Object: string, l1Object: string, rows: unknown, usage: string) =>
       ({ sapSystem, dataProduct, l0Object, l1Object, rows, usage });
     res.json({
-      app: "SAP BDC People 360",
+      app: "SAP BDC People",
       database: "SAP_PEOPLE_360",
       sourceSystems: ["SAP SuccessFactors Employee Central — Core Workforce"],
       summary:
@@ -267,7 +267,7 @@ router.get("/api/lineage", async (_req, res) => {
         { name: "L0 — Bronze (BDC Zero-Copy)", tone: "bronze", objects: ["SAP_BDC_DEMO_CORE_WORKFORCE_DATA.BDCCONNECT.COREWORKFORCE_STANDARDFIELDS"] },
         { name: "L1 — Silver (Passthrough Views)", tone: "silver", objects: ["SAP_BDC_L1.WORKFORCE"] },
         { name: "L2 — Gold (Dynamic Tables + Semantic View)", tone: "gold", objects: ["ANALYTICS.DT_WORKFORCE_360 (dynamic)", "ANALYTICS.DT_PERFORMANCE (demo)", "ANALYTICS.DT_LEARNING (demo)", "ANALYTICS.DT_RECRUITING (demo)", "SEMANTIC.SAP_PEOPLE_360_ANALYTICS"] },
-        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_PEOPLE_ANALYST (Cortex Agent)", "SAP BDC People 360 (React)"] },
+        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_PEOPLE_ANALYST (Cortex Agent)", "SAP BDC People (React)"] },
       ],
       note:
         "Only Core Workforce is wired from SAP BDC today. Performance, learning and recruiting are demo enrichment keyed to " +

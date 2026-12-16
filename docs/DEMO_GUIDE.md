@@ -1,4 +1,4 @@
-# Demo Guide — SAP BDC People 360
+# Demo Guide — SAP BDC People
 
 A ~10-minute flow showing how Snowflake × SAP Business Data Cloud turns SAP HCM /
 SuccessFactors workforce data into a live, AI-powered app. Full deck (with

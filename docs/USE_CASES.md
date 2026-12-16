@@ -1,4 +1,4 @@
-# Use Cases — SAP BDC People 360
+# Use Cases — SAP BDC People
 
 > Workforce analytics over SAP SuccessFactors / HCM data products: headcount, attrition, pay, performance, learning, recruiting.
 
@@ -85,7 +85,7 @@ Every row can also start from **Ask Cortex** (first page, or the "Ask Cortex abo
 - **Persona:** L&D / people managers
 - **Business question:** Where do we invest in development, and how does it relate to performance?
 - **Where in the app:** Learning; Performance
-- **Data used:** Pages as built in the app (data from the People 360 L2 layer)
+- **Data used:** Pages as built in the app (data from the People L2 layer)
 - **Ask the agent:**
   - "Which departments have the most employees in critical positions?"
 - **Value:** Directs development spend to impact.

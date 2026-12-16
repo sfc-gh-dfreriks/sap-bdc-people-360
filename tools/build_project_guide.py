@@ -90,7 +90,7 @@ def main() -> int:
     setup_page(doc)
     title_block(
         doc,
-        "SAP BDC People 360 — Project Guide",
+        "SAP BDC People — Project Guide",
         "Workforce analytics on SAP BDC data using BDC Connect zero copy",
         f"{DATE}  ·  Owner: Dave Freriks  ·  {CONTACT}",
     )
@@ -99,7 +99,7 @@ def main() -> int:
     h1(doc, "Executive Summary")
     body(
         doc,
-        "People 360 turns SAP SuccessFactors workforce data into governed analytics on "
+        "People turns SAP SuccessFactors workforce data into governed analytics on "
         "Snowflake without moving it. Headcount, attrition, compensation, diversity, "
         "performance, learning and recruiting in one model, with a Cortex Agent over "
         "the workforce layer, delivered as a self-contained Native App.",
@@ -192,7 +192,7 @@ def main() -> int:
         doc,
         "The agent sits in its own schema",
         f"{F['agents'][0] if F['agents'] else '—'} — note AGENTS, not ANALYTICS as in "
-        f"Supply Chain 360. If you are adapting a deployment script between domains, "
+        f"Supply Chain. If you are adapting a deployment script between domains, "
         f"check the schema or the grant will fail.",
     )
 
@@ -345,8 +345,8 @@ def main() -> int:
     callout(
         doc,
         "App listing only",
-        "People 360 publishes the Native App listing and nothing else. Unlike Supply "
-        "Chain 360 there is no separate data-share listing, so there is no "
+        "People publishes the Native App listing and nothing else. Unlike Supply "
+        "Chain there is no separate data-share listing, so there is no "
         "mount-the-tables-in-your-own-account route from the Marketplace. Note also "
         "that the semantic view reports no CA/AI extension, where the Supply Chain and "
         "Ontology views carry one — verify that before attempting to attach AI "

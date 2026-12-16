@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the SAP People 360 presales deck — ten slides on the SAP branded template.
+"""Build the SAP People presales deck — ten slides on the SAP branded template.
 
-Mirrors the Sales 360 and Finance 360 deck builders: same template, same helper
+Mirrors the Sales and Finance deck builders: same template, same helper
 kit, same verifier. Figures come from /tmp/people_facts.json and screenshots from
 /tmp/people_shots, so the deck cannot drift from the account or the application.
 
@@ -51,7 +51,7 @@ def load_facts():
 
 
 # ----------------------------------------------------------------- helpers
-# Copied from the Sales 360 builder so the two decks lay out identically.
+# Copied from the Sales builder so the two decks lay out identically.
 
 
 def content(prs, title, subtitle):
@@ -156,7 +156,7 @@ def window_line(f):
 
 def s01_cover(prs, f):
     s = prs.slides.add_slide(prs.slide_layouts[13])
-    set_ph(s, 3, "SAP PEOPLE 360")
+    set_ph(s, 3, "SAP PEOPLE")
     set_ph(s, 0, "SuccessFactors workforce data as governed analytics")
     set_ph(s, 2, f"SE presales kit · verified {f['verified_on']}")
     return s
@@ -199,7 +199,7 @@ def s03_pattern(prs, f):
         ("L2", f"Analytics — {len(f['analytics_objects'])} tables, {f['analytics_rows']:,} rows",
          f"{len(f['dynamic_tables'])} dynamic table, "
          f"{len(f['dt_prefixed_not_dynamic'])} plain base tables", SF_BLUE),
-        ("SEM", "SAP People 360 Analytics semantic view",
+        ("SEM", "SAP People Analytics semantic view",
          f"{sv['tables']} table · {sv['dimensions']} dimensions · {sv['facts']} facts", VIOLET),
         ("AI", "SAP People Analyst agent",
          "Cortex Agent, and Cortex Analyst inside the app", VIOLET),
@@ -306,8 +306,8 @@ def s08_regions(prs, f):
         ("Each region is its own governed install. For workforce data that "
          "separation is a feature — name it rather than apologise for it.",
          11.5, True, WHITE, 0)], h=0.56)
-    note(s, "People 360 ships the Native App listing only — there is no separate "
-            "data-share listing today, unlike Supply Chain 360.")
+    note(s, "People ships the Native App listing only — there is no separate "
+            "data-share listing today, unlike Supply Chain.")
     return s
 
 

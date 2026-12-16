@@ -6,7 +6,7 @@
 
 CREATE OR REPLACE AGENT SAP_PEOPLE_360.AGENTS.SAP_PEOPLE_ANALYST
 WITH PROFILE='{"display_name":"SAP People Analyst"}'
-COMMENT='Natural-language analytics over SAP People 360 (headcount, attrition, diversity, compensation, tenure).'
+COMMENT='Natural-language analytics over SAP People (headcount, attrition, diversity, compensation, tenure).'
 FROM SPECIFICATION $$
 {
   "models": {
