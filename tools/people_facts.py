@@ -41,7 +41,7 @@ CONN = "dfreriksdemo"
 DB = "SAP_PEOPLE_360"
 OUT = pathlib.Path("/tmp/people_facts.json")
 REPO = "https://github.com/sfc-gh-dfreriks/sap-bdc-people-360"
-PUBLIC_URL = "https://sfc-gh-dfreriks.github.io/people-360-public/"
+PUBLIC_URL = "https://sfc-gh-dfreriks.github.io/sap-bdc-people-public/"
 APP_LISTING = "ORGDATACLOUD$INTERNAL$PEOPLE_360_ORG"
 
 APP = pathlib.Path.home() / "Documents" / "SAP" / "SAP Skills" / "people_360_react"
